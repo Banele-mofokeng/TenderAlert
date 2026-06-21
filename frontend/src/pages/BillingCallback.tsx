@@ -30,12 +30,12 @@ export default function BillingCallback() {
 
   return (
     <div className="min-h-[60vh] flex items-center justify-center">
-      <div className="bg-white border rounded-2xl p-8 max-w-sm text-center">
+      <div className="bg-white border border-ink/15 rounded-2xl p-8 max-w-sm text-center">
         <div className="text-4xl mb-3">{content.icon}</div>
-        <h2 className="text-lg font-bold text-gray-800 mb-1">{content.title}</h2>
-        <p className="text-sm text-gray-500 mb-6">{content.body}</p>
-        <Link to="/billing" className="inline-block bg-brand-700 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-brand-900 transition">
-          Back to Billing
+        <h2 className="font-display text-xl font-bold text-ink mb-1">{content.title}</h2>
+        <p className="text-sm text-ink/60 mb-6">{content.body}</p>
+        <Link to="/billing" className="inline-block bg-signal text-white rounded-lg px-4 py-2 text-sm font-semibold hover:brightness-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ink">
+          Back to billing
         </Link>
       </div>
     </div>

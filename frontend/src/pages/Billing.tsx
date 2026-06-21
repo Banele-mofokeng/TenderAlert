@@ -36,36 +36,36 @@ export default function Billing() {
     }
   }
 
-  if (loading) return <p className="text-gray-400 py-12 text-center">Loading…</p>
+  if (loading) return <p className="text-muted py-12 text-center font-mono">Loading…</p>
 
   const current = sub?.tier ?? 'Free'
   const isActivePaid = current !== 'Free'
 
   return (
     <div>
-      <h2 className="text-xl font-bold text-gray-800 mb-1">Billing & Plans</h2>
-      <p className="text-sm text-gray-500 mb-6">Upgrade to unlock unlimited alerts and AI tools.</p>
+      <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">Rate card</p>
+      <h2 className="font-display text-2xl font-bold tracking-tight text-ink mb-5">Billing &amp; plans</h2>
 
       {/* Current subscription */}
-      <div className="bg-white border rounded-xl p-4 mb-6">
+      <div className="bg-white border border-ink/15 rounded-xl p-4 mb-6">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm text-gray-400">Current plan</p>
-            <p className="text-lg font-bold text-brand-700">{current}</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">Current plan</p>
+            <p className="font-display text-xl font-extrabold text-ink">{current}</p>
           </div>
           {isActivePaid && sub?.subscriptionExpiresUtc && (
             <div className="text-right">
-              <p className="text-sm text-gray-400">Renews / expires</p>
-              <p className="text-sm font-medium text-gray-700">{fmtDate(sub.subscriptionExpiresUtc)}</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">Renews / expires</p>
+              <p className="text-sm font-medium text-ink/80">{fmtDate(sub.subscriptionExpiresUtc)}</p>
             </div>
           )}
           {current === 'Free' && (
-            <span className="text-xs px-2 py-1 rounded-full bg-gray-100 text-gray-500">5 alerts / month</span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-1 rounded bg-ink/5 text-muted">5 alerts / month</span>
           )}
         </div>
       </div>
 
-      {error && <p className="text-sm text-red-600 mb-4">{error}</p>}
+      {error && <p className="text-sm text-stamp mb-4">{error}</p>}
 
       {/* Plan cards */}
       <div className="grid gap-4 sm:grid-cols-3">
@@ -75,23 +75,23 @@ export default function Billing() {
           return (
             <div
               key={plan.tier}
-              className={`bg-white border rounded-xl p-5 flex flex-col ${highlight ? 'border-brand-700 ring-1 ring-brand-700' : ''}`}
+              className={`rounded-xl border p-5 flex flex-col ${highlight ? 'border-signal bg-signal/[0.04]' : 'border-ink/15 bg-white'}`}
             >
-              {highlight && (
-                <span className="self-start text-xs font-medium px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 mb-2">
-                  Most popular
-                </span>
-              )}
-              <h3 className="text-lg font-bold text-gray-800">{plan.tier}</h3>
-              <p className="mt-1 mb-4">
-                <span className="text-2xl font-bold text-gray-900">R{plan.priceRand.toLocaleString('en-ZA')}</span>
-                <span className="text-sm text-gray-400"> / month</span>
+              <div className="flex items-center justify-between">
+                <h3 className="font-display text-2xl font-extrabold text-ink">{plan.tier}</h3>
+                {highlight && (
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">most picked</span>
+                )}
+              </div>
+              <p className="mt-3 mb-5">
+                <span className="font-display text-3xl font-extrabold tracking-tight text-ink">R{plan.priceRand.toLocaleString('en-ZA')}</span>
+                <span className="font-mono text-xs text-muted"> / month</span>
               </p>
 
-              <ul className="space-y-2 mb-6 flex-1">
+              <ul className="space-y-2.5 mb-6 flex-1">
                 {(TIER_PERKS[plan.tier] ?? []).map(perk => (
-                  <li key={perk} className="flex items-start gap-2 text-sm text-gray-600">
-                    <span className="text-green-600 mt-0.5">✓</span>
+                  <li key={perk} className="flex items-start gap-2 text-sm text-ink/80">
+                    <span className="text-signal mt-0.5">✓</span>
                     <span>{perk}</span>
                   </li>
                 ))}
@@ -100,47 +100,49 @@ export default function Billing() {
               <button
                 disabled={isCurrent || busyTier !== null}
                 onClick={() => subscribe(plan.tier)}
-                className={`w-full rounded-lg py-2 text-sm font-medium transition disabled:opacity-50 ${
+                className={`w-full rounded-lg py-2.5 text-sm font-semibold transition disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ink ${
                   isCurrent
-                    ? 'bg-gray-100 text-gray-500 cursor-default'
-                    : 'bg-brand-700 text-white hover:bg-brand-900'
+                    ? 'bg-ink/5 text-muted cursor-default'
+                    : highlight
+                      ? 'bg-signal text-white hover:brightness-95'
+                      : 'border border-ink/20 text-ink hover:bg-ink/5'
                 }`}
               >
-                {isCurrent ? 'Current plan' : busyTier === plan.tier ? 'Redirecting…' : `Upgrade to ${plan.tier}`}
+                {isCurrent ? 'Current plan' : busyTier === plan.tier ? 'Redirecting…' : `Get ${plan.tier}`}
               </button>
             </div>
           )
         })}
 
         {/* Enterprise — not sold yet (compliance pack still in build). Contact sales. */}
-        <div className="bg-white border rounded-xl p-5 flex flex-col opacity-90">
-          <span className="self-start text-xs font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 mb-2">
-            Coming soon
-          </span>
-          <h3 className="text-lg font-bold text-gray-800">Enterprise</h3>
-          <p className="mt-1 mb-4">
-            <span className="text-2xl font-bold text-gray-900">R{ENTERPRISE_PRICE_RAND.toLocaleString('en-ZA')}</span>
-            <span className="text-sm text-gray-400"> / month</span>
+        <div className="rounded-xl border border-ink/15 border-dashed bg-white p-5 flex flex-col">
+          <div className="flex items-center justify-between">
+            <h3 className="font-display text-2xl font-extrabold text-ink">Enterprise</h3>
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">by arrangement</span>
+          </div>
+          <p className="mt-3 mb-5">
+            <span className="font-display text-3xl font-extrabold tracking-tight text-ink">R{ENTERPRISE_PRICE_RAND.toLocaleString('en-ZA')}</span>
+            <span className="font-mono text-xs text-muted"> / month</span>
           </p>
-          <ul className="space-y-2 mb-6 flex-1">
+          <ul className="space-y-2.5 mb-6 flex-1">
             {TIER_PERKS.Enterprise.map(perk => (
-              <li key={perk} className="flex items-start gap-2 text-sm text-gray-600">
-                <span className="text-gray-400 mt-0.5">•</span>
+              <li key={perk} className="flex items-start gap-2 text-sm text-ink/60">
+                <span className="text-muted mt-0.5">•</span>
                 <span>{perk}</span>
               </li>
             ))}
           </ul>
           <a
             href="mailto:sales@tenderalert.co.za?subject=Enterprise%20plan%20enquiry"
-            className="w-full rounded-lg py-2 text-sm font-medium text-center border border-gray-300 text-gray-600 hover:bg-gray-50 transition"
+            className="w-full rounded-lg py-2.5 text-sm font-semibold text-center border border-ink/20 text-ink hover:bg-ink/5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ink"
           >
-            Contact sales
+            Talk to us
           </a>
         </div>
       </div>
 
-      <p className="text-xs text-gray-400 mt-6 text-center">
-        Secure payment via Paystack. You'll be redirected to complete your subscription.
+      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted mt-6 text-center">
+        Secure payment via Paystack · you’ll be redirected to complete checkout
       </p>
     </div>
   )

@@ -49,17 +49,18 @@ export default function ProfileSetup() {
     }
   }
 
-  const input = 'w-full border rounded-lg px-3 py-2 text-sm'
-  const label = 'block text-sm font-medium text-gray-700 mb-1'
+  const input = 'w-full border border-ink/20 rounded-lg px-3 py-2 text-sm bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink'
+  const label = 'block font-mono text-[11px] uppercase tracking-[0.12em] text-muted mb-1'
 
   return (
     <div className="max-w-2xl">
-      <h2 className="text-xl font-bold text-gray-800 mb-1">Company Profile</h2>
-      <p className="text-sm text-gray-500 mb-6">
-        This profile drives the AI matching — the more detail, the better the matches.
+      <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">The intake</p>
+      <h2 className="font-display text-2xl font-bold tracking-tight text-ink mb-1">Company profile</h2>
+      <p className="text-sm text-ink/60 mb-6">
+        This profile drives the matching — the more detail, the sharper your matches.
       </p>
 
-      <div className="bg-white border rounded-xl p-5 space-y-4">
+      <div className="bg-white border border-ink/15 rounded-xl p-5 space-y-4">
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
             <label className={label}>Company name *</label>
@@ -121,8 +122,8 @@ export default function ProfileSetup() {
         </div>
 
         <div>
-          <label className={label}>Alert threshold: {form.alertThreshold}% match or better</label>
-          <input type="range" min={40} max={95} step={5} className="w-full"
+          <label className={label}>Alert threshold — {form.alertThreshold}% match or better</label>
+          <input type="range" min={40} max={95} step={5} className="w-full accent-signal"
             value={form.alertThreshold}
             onChange={e => set('alertThreshold', Number(e.target.value))} />
         </div>
@@ -131,11 +132,11 @@ export default function ProfileSetup() {
           <button
             onClick={handleSave}
             disabled={saving || !form.companyName || !form.whatsAppNumber || !form.capabilityStatement}
-            className="bg-brand-700 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-brand-900 disabled:opacity-50"
+            className="bg-signal text-white px-5 py-2 rounded-lg text-sm font-semibold hover:brightness-95 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ink"
           >
             {saving ? 'Saving…' : 'Save profile'}
           </button>
-          {saved && <span className="text-sm text-green-600">✓ Saved — alerts are live</span>}
+          {saved && <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-signal">✓ saved — alerts are live</span>}
         </div>
       </div>
     </div>

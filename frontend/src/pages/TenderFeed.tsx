@@ -24,9 +24,9 @@ function fmtMoney(value: number | null | undefined, currency: string | null | un
 function DetailRow({ label, value }: { label: string; value: string | null | undefined }) {
   if (!value) return null
   return (
-    <div className="grid grid-cols-[140px_1fr] gap-2 text-sm py-1 border-b border-gray-50">
-      <span className="text-gray-400 font-medium">{label}</span>
-      <span className="text-gray-800">{value}</span>
+    <div className="grid grid-cols-[140px_1fr] gap-2 text-sm py-1.5 border-b border-ink/10">
+      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted pt-0.5">{label}</span>
+      <span className="text-ink/80">{value}</span>
     </div>
   )
 }
@@ -53,53 +53,53 @@ function TenderCard({ tender }: { tender: TenderSummary }) {
   const isUrgent = dl.includes('today') || dl.includes('1 day')
 
   return (
-    <div className="bg-white border rounded-xl overflow-hidden hover:shadow-sm transition">
+    <div className="bg-white border border-ink/15 rounded-xl overflow-hidden hover:shadow-[0_14px_40px_-26px_rgba(15,42,67,0.5)] transition">
       {/* Summary row — always visible */}
       <button
         onClick={toggle}
-        className="w-full text-left p-4 focus:outline-none"
+        className="w-full text-left p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
       >
         <div className="flex justify-between gap-4">
           <div className="flex-1 min-w-0">
-            <p className="text-xs text-gray-400 font-mono mb-0.5">{tender.ocid}</p>
-            <h3 className="font-semibold text-gray-800 leading-snug">{tender.title}</h3>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-[11px] text-muted font-mono mb-1">{tender.ocid}</p>
+            <h3 className="font-semibold text-ink leading-snug">{tender.title}</h3>
+            <p className="text-sm text-ink/60 mt-1">
               {tender.procuringEntityName ?? tender.ocid}
               {tender.province ? ` · ${tender.province}` : ' · National'}
               {tender.estimatedValue ? ` · R${tender.estimatedValue.toLocaleString('en-ZA')}` : ''}
             </p>
-            <div className="flex flex-wrap gap-2 mt-2">
+            <div className="flex flex-wrap gap-2 mt-2.5">
               {tender.category && (
-                <span className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">{tender.category}</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.1em] bg-ink/5 text-muted px-2 py-0.5 rounded">{tender.category}</span>
               )}
               {tender.hasBriefingSession && (
-                <span className={`text-xs px-2 py-0.5 rounded-full ${tender.briefingCompulsory ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700'}`}>
-                  📋 Briefing{tender.briefingCompulsory ? ' (COMPULSORY)' : ''}
+                <span className={`font-mono text-[10px] uppercase tracking-[0.1em] px-2 py-0.5 rounded ${tender.briefingCompulsory ? 'bg-stamp/10 text-stamp' : 'bg-amber-50 text-amber-700'}`}>
+                  📋 Briefing{tender.briefingCompulsory ? ' · compulsory' : ''}
                   {tender.briefingDate ? ` — ${fmt(tender.briefingDate)}` : ''}
                 </span>
               )}
             </div>
           </div>
           <div className="flex flex-col items-end gap-2 shrink-0">
-            <span className={`text-xs font-medium px-2 py-1 rounded-full ${isUrgent ? 'bg-red-100 text-red-700' : 'bg-brand-50 text-brand-700'}`}>
+            <span className={`font-mono text-[11px] px-2 py-1 rounded ${isUrgent ? 'bg-stamp/10 text-stamp' : 'bg-ink/5 text-muted'}`}>
               {dl}
             </span>
-            <span className="text-xs text-gray-400">{expanded ? '▲ Less' : '▼ More'}</span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">{expanded ? '▲ less' : '▼ more'}</span>
           </div>
         </div>
       </button>
 
       {/* Expanded detail panel */}
       {expanded && (
-        <div className="border-t bg-gray-50 px-4 py-4">
+        <div className="border-t border-ink/10 bg-paper px-4 py-4">
           {loadingDetail ? (
-            <p className="text-sm text-gray-400 py-4 text-center">Loading details…</p>
+            <p className="text-sm text-muted py-4 text-center font-mono">Loading details…</p>
           ) : detail ? (
             <div className="space-y-0.5">
               {detail.description && (
                 <div className="mb-3">
-                  <p className="text-xs text-gray-400 font-medium mb-1">Description</p>
-                  <p className="text-sm text-gray-700 leading-relaxed">{detail.description}</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted mb-1">Description</p>
+                  <p className="text-sm text-ink/80 leading-relaxed">{detail.description}</p>
                 </div>
               )}
               <DetailRow label="Status" value={detail.status} />
@@ -126,13 +126,13 @@ function TenderCard({ tender }: { tender: TenderSummary }) {
                   const docs: { url?: string; title?: string }[] = JSON.parse(detail.documentsJson!)
                   return docs.length > 0 ? (
                     <div className="pt-2">
-                      <p className="text-xs text-gray-400 font-medium mb-1">Documents</p>
+                      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted mb-1">Documents</p>
                       <ul className="space-y-1">
                         {docs.map((d, i) => (
                           <li key={i}>
                             {d.url
-                              ? <a href={d.url} target="_blank" rel="noopener noreferrer" className="text-sm text-blue-600 hover:underline">{d.title ?? d.url}</a>
-                              : <span className="text-sm text-gray-600">{d.title}</span>
+                              ? <a href={d.url} target="_blank" rel="noopener noreferrer" className="text-sm text-brand-700 hover:underline">{d.title ?? d.url}</a>
+                              : <span className="text-sm text-ink/70">{d.title}</span>
                             }
                           </li>
                         ))}
@@ -183,18 +183,25 @@ export default function TenderFeed() {
     }
   }
 
+  const inputCls = 'border border-ink/20 rounded-lg px-3 py-2 text-sm bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink'
+
   return (
     <div>
+      <div className="mb-5">
+        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">The feed</p>
+        <h2 className="font-display text-2xl font-bold tracking-tight text-ink">Open tenders</h2>
+      </div>
+
       <div className="flex flex-wrap items-center gap-3 mb-4">
         <input
-          className="flex-1 min-w-48 border rounded-lg px-3 py-2 text-sm"
+          className={`flex-1 min-w-48 ${inputCls}`}
           placeholder="Search tenders…"
           value={search}
           onChange={e => setSearch(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && (setPage(1), load())}
         />
         <select
-          className="border rounded-lg px-3 py-2 text-sm bg-white"
+          className={inputCls}
           value={province}
           onChange={e => { setProvince(e.target.value); setPage(1) }}
         >
@@ -204,34 +211,34 @@ export default function TenderFeed() {
           <button
             onClick={handleSync}
             disabled={syncing}
-            className="bg-brand-700 text-white text-sm px-4 py-2 rounded-lg hover:bg-brand-900 disabled:opacity-50"
+            className="bg-signal text-white text-sm font-semibold px-4 py-2 rounded-lg hover:brightness-95 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ink"
           >
             {syncing ? 'Syncing…' : 'Sync now'}
           </button>
         )}
       </div>
 
-      <p className="text-sm text-gray-500 mb-3">{total} open tenders</p>
+      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted mb-3">{total} open · live from eTenders</p>
 
       {loading ? (
-        <p className="text-gray-400 py-12 text-center">Loading…</p>
+        <p className="text-muted py-12 text-center font-mono">Loading…</p>
       ) : (
         <div className="space-y-3">
           {tenders.map(t => <TenderCard key={t.id} tender={t} />)}
           {tenders.length === 0 && (
-            <p className="text-gray-400 py-12 text-center">
-              No tenders yet — hit "Sync now" to pull from the eTenders API.
+            <p className="text-muted py-12 text-center">
+              No tenders yet — hit “Sync now” to pull from the eTenders portal.
             </p>
           )}
         </div>
       )}
 
-      <div className="flex justify-center gap-2 mt-6">
+      <div className="flex justify-center items-center gap-2 mt-6 font-mono text-[11px] uppercase tracking-[0.14em]">
         <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}
-          className="px-3 py-1 border rounded text-sm disabled:opacity-40">Prev</button>
-        <span className="px-3 py-1 text-sm text-gray-500">Page {page}</span>
+          className="px-3 py-1.5 border border-ink/20 rounded disabled:opacity-40 hover:bg-ink/5">Prev</button>
+        <span className="px-3 py-1.5 text-muted">Page {page}</span>
         <button onClick={() => setPage(p => p + 1)} disabled={tenders.length < 20}
-          className="px-3 py-1 border rounded text-sm disabled:opacity-40">Next</button>
+          className="px-3 py-1.5 border border-ink/20 rounded disabled:opacity-40 hover:bg-ink/5">Next</button>
       </div>
     </div>
   )

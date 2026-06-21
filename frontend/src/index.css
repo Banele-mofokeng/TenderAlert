@@ -1,3 +1,79 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  body {
+    font-family: Inter, system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Signature hero ledger: raw tender lines scroll past (the noise). */
+  @keyframes ledgerScroll {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-50%);
+    }
+  }
+  .animate-ledger {
+    animation: ledgerScroll 26s linear infinite;
+  }
+
+  /* The matched card resolves out of the noise on load. */
+  @keyframes resolveIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .animate-resolve {
+    animation: resolveIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes signalPulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.35;
+      transform: scale(0.8);
+    }
+  }
+  .animate-signal {
+    animation: signalPulse 1.8s ease-in-out infinite;
+  }
+
+  .ledger-mask {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 14%,
+      #000 86%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 14%,
+      #000 86%,
+      transparent 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ledger,
+  .animate-resolve,
+  .animate-signal {
+    animation: none !important;
+  }
+}
