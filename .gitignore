@@ -1,0 +1,20 @@
+# .NET
+bin/
+obj/
+*.user
+appsettings.*.local.json
+
+# Logs
+*.log
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.local
+
+# IDE
+.vs/
+.vscode/
+.idea/
